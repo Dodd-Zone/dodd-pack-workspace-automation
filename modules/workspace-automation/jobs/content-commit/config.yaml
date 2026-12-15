@@ -1,0 +1,40 @@
+name: content-commit
+type: cache-writer
+description: >
+  Commits workspace files selected by the installed core's commit-content.mjs
+  --machine. Publication to origin main is optional. The selection and publication rules depend on
+  the core version: review its maintenance documentation and unpublished history
+  before enabling the job or upgrading core. Runs are serialized, selected files
+  are scanned for secrets, and publication is recorded in the workspace ledger.
+  Needs the workspace on main. Publication needs an existing origin main. See
+  docs/maintenance.md, "Committing workspace content".
+platform: local
+frequency: every 30 minutes
+cron: "20,50 * * * *"
+time: ":20/:50" # display only; the explicit cron above wins in derive-cron
+timezone: Asia/Yerevan
+created: 2026-11-06
+
+display:
+  name: "Content Commit"
+  label: "CC"
+  color: "#a3a3ff"
+  summary: "Commits workspace files locally every 30 minutes, with optional publication."
+  category: "Maintenance"
+  group: "Repos & releases"
+
+runner: node
+exec:
+  command: node
+  args: ["run.mjs"]
+  base: job
+allowedTools: []
+model: none
+timeoutMin: 6
+# Off by default because it writes to the workspace's Git history.
+# Enable it in System > Jobs with the workspace on main.
+enabled: false
+ingestsExternalContent: false
+managedBy: jobs
+outputs:
+  - .dodd/commit-content.jsonl

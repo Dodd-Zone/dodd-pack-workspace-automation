@@ -1,0 +1,71 @@
+name: CI
+
+# GitHub-hosted runners only, so the job stays short. The job self-test uses a fake core and
+# needs no checkout. The contract self-test runs the manifest through the core's pack host and
+# the job through the core's committer, so it needs a core checkout: the tag this release is
+# tested against (v0.60.0, the whole of host.core). The core is public: its checkout needs no key.
+
+on:
+  pull_request:
+  push:
+    branches: [main, stage]
+  workflow_dispatch:
+    inputs:
+      core-ref:
+        description: "Core branch, tag or commit to test against (default: the matrix)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks (${{ matrix.os }}, Node ${{ matrix.node }}, core ${{ matrix.core-ref }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        # 24 (the floor) and 26 (the current release).
+        node: [24, 26]
+        core-ref: [v0.60.0]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      DODD_NO_BROWSER: "1"
+    steps:
+      - name: No line-ending conversion
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          path: pack
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Self-test
+        working-directory: pack
+        run: node modules/workspace-automation/selftest.mjs
+      - name: Core checkout
+        uses: actions/checkout@v4
+        with:
+          repository: Dodd-Zone/dodd
+          ref: ${{ inputs.core-ref || matrix.core-ref }}
+          path: core
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: core/package.json
+      - name: Install the core
+        working-directory: core
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Contract self-test
+        working-directory: pack
+        shell: bash
+        env:
+          DODD_CORE_ROOT: ${{ github.workspace }}/core
+        run: node scripts/contract.selftest.mjs

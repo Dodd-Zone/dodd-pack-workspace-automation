@@ -1,0 +1,6 @@
+name: workspace-automation
+description: Optional scheduled maintenance for a Dodd workspace.
+config:
+  push:
+    description: Publish pending Content Commit changes to origin main. Requires a core that supports --push.
+    default: false

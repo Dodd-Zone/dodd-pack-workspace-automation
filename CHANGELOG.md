@@ -2,6 +2,15 @@
 
 Workspace Automation pack (`Dodd-Zone/dodd-pack-workspace-automation`).
 
+## 0.3.1 (2026-12-16)
+
+- **Changed:** Supports core 0.61: `host.core` is now `>=0.60.0 <0.62.0` (was `>=0.60.0 <0.61.0`), so the pack stays active on core 0.60.x and 0.61.x. No change to the job: the core's `ops/scripts/commit-content.mjs` it runs did not change between core 0.60.0 and 0.61. The contract self-test now expects core 0.60.0, 0.60.99, 0.61.0 and 0.61.99 to activate the pack and core 0.53.0, 0.59.99 and 0.62.0 to hold it.
+
+### Upgrade notes
+
+- **Before:** if the workspace has a `dodd.packs.lock.json`, back it up, then refresh the Workspace Automation entry to version 0.3.1 and the new installed artifact identity.
+- **Verify:** `content-commit` is listed in System > Jobs (off by default, or as you left it).
+
 ## 0.3.0 (2026-12-15)
 
 - **Changed:** First public release, from the Dodd-Zone organization: `host.core` is now `>=0.60.0 <0.61.0` (was `>=0.51.0 <0.54.0`), tested on core v0.60.0. The contract self-test now expects core 0.60.x to activate the pack and core 0.53.0, 0.59.99 and 0.61.0 to hold it. CI uses hosted runners and an anonymous core checkout; the repository starts from one snapshot commit. No change to the job: it is still off by default and local only unless `push: true`.

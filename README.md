@@ -57,7 +57,7 @@ modules:
 ## Install
 
 Clone this repository beside the workspace (`git clone https://github.com/Dodd-Zone/dodd-pack-workspace-automation.git`)
-and check out the release tag `v0.3.0`, next to a compatible Dodd core. Add this pack's `modules` directory to
+and check out the release tag `v0.3.1`, next to a compatible Dodd core. Add this pack's `modules` directory to
 `moduleRoots` in the workspace configuration, and restart the dashboard.
 Then switch the job on in System > Jobs, with the workspace on `main`.
 
@@ -66,8 +66,8 @@ Set them explicitly for manual runs: `node modules/workspace-automation/jobs/con
 
 ## Compatibility and support
 
-- **Core:** `dodd.pack.yaml` declares `host.core: ">=0.60.0 <0.61.0"`. The
-  pack is tested on core 0.60.0: its contract self-test checks that the gate
+- **Core:** `dodd.pack.yaml` declares `host.core: ">=0.60.0 <0.62.0"`. The
+  pack is tested on core 0.60.0 and a core 0.61 development build: its contract self-test checks that the gate
   reports it active inside that range and holds it outside, and that the
   job commits in a disposable workspace. The job runs the core's
   `ops/scripts/commit-content.mjs` by path (listed under `x-core-internals` in

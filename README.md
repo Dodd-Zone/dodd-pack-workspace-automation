@@ -97,7 +97,7 @@ explicitly for manual runs: `node modules/workspace-automation/jobs/content-comm
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pack-dark.png">
-  <img src="docs/assets/pack-light.png" width="100%" alt="Workspace Automation pack: dodd packs install workspace-automation, the core's gate, then its one contribution: the content-commit job (off by default) → the workspace's Git history, local commits, pushed only if you opt in.">
+  <img src="docs/assets/pack-light.png" width="100%" alt="Workspace Automation pack: dodd packs install workspace-automation --yes, the core's gate, then its one contribution: the content-commit job (off by default) → the workspace's Git history, local commits, pushed only if you opt in.">
 </picture>
 
 ## What `content-commit` does
@@ -149,7 +149,7 @@ modules:
 ## Compatibility and support
 
 - **Core:** `dodd.pack.yaml` declares `host.core: ">=0.60.0 <0.62.0"`. The pack is tested on core
-  0.60.0 and a core 0.61 development build: its contract self-test checks that the gate reports it
+  0.60.0 and on a 0.61 build before the 0.61.0 release: its contract self-test checks that the gate reports it
   active inside that range and holds it outside, and that the job commits in a disposable workspace.
   The job runs the core's `ops/scripts/commit-content.mjs` by path (listed under `x-core-internals`
   in the manifest).

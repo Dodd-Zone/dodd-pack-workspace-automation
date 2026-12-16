@@ -2,7 +2,7 @@
 // The pack's manifest against the core's pack host: it parses as dodd.pack/1, the core's
 // gate reports the pack active on the supported cores and holds it outside the range, every
 // module part the host runs is declared, and the content-commit job really commits in a
-// disposable workspace. DODD_CORE_ROOT names the core checkout (0.60.0).
+// disposable workspace. DODD_CORE_ROOT names the core checkout (0.60.0 or 0.61).
 //
 //   DODD_CORE_ROOT=<core> node scripts/contract.selftest.mjs
 
@@ -59,7 +59,9 @@ try {
     ["0.59.99", false],
     ["0.60.0", true],
     ["0.60.99", true],
-    ["0.61.0", false],
+    ["0.61.0", true],
+    ["0.61.99", true],
+    ["0.62.0", false],
   ]) {
     const candidate = packGate(version).decisions?.[0]?.folder;
     const compatible = candidate?.state === "active" && !candidate.held;

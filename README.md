@@ -57,7 +57,7 @@ modules:
 ## Install
 
 Clone this repository beside the workspace (`git clone https://github.com/Dodd-Zone/dodd-pack-workspace-automation.git`)
-and check out the release tag `v0.3.0`, next to a compatible Dodd core. Add this pack's `modules` directory to
+and check out the release tag `v0.3.1`, next to a compatible Dodd core. Add this pack's `modules` directory to
 `moduleRoots` in the workspace configuration, and restart the dashboard.
 Then switch the job on in System > Jobs, with the workspace on `main`.
 

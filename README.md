@@ -2,22 +2,16 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
-  <img src="docs/assets/banner-light.svg" width="100%" alt="Dōdd Workspace Automation pack: commit the workspace's notes, tasks and logs on a schedule, local by default. Install with dodd packs install workspace-automation.">
+  <img src="docs/assets/banner-light.svg" width="100%" alt="Dōdd Workspace Automation pack. Keep a Git history of workspace content and profiles.">
 </picture>
 
 <p>
-  <a href="https://github.com/Dodd-Zone/dodd"><b>Dōdd core</b></a> ·
-  <a href="#install"><b>Install</b></a> ·
+  <a href="https://dodd.zone/"><b>Website</b></a> ·
+  <a href="#install"><b>Setup</b></a> ·
   <a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/maintenance.md#committing-workspace-content"><b>Docs</b></a> ·
   <a href="https://github.com/Dodd-Zone/dodd-pack-workspace-automation/tags"><b>Releases</b></a> ·
-  <a href="CHANGELOG.md"><b>Changelog</b></a> ·
-  <a href="https://dodd.zone"><b>Website</b></a>
+  <a href="CHANGELOG.md"><b>Changelog</b></a>
 </p>
-
-<a href="https://github.com/Dodd-Zone/dodd-pack-workspace-automation/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/Dodd-Zone/dodd-pack-workspace-automation/ci.yml?branch=main&style=flat-square&label=ci"></a>
-<a href="https://github.com/Dodd-Zone/dodd-pack-workspace-automation/tags"><img alt="Latest release tag" src="https://img.shields.io/github/v/tag/Dodd-Zone/dodd-pack-workspace-automation?sort=semver&style=flat-square&label=release"></a>
-<a href="dodd.pack.yaml"><img alt="Supports Dōdd core 0.60 and 0.61" src="https://img.shields.io/badge/core-%3E%3D0.60%20%3C0.62-5f6b69?style=flat-square"></a><!-- core range = host.core in dodd.pack.yaml: update this badge with the range -->
-<a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/Dodd-Zone/dodd-pack-workspace-automation?style=flat-square"></a>
 
 </div>
 
@@ -62,11 +56,11 @@ Dōdd or an agent wrote get a history without anyone running `git commit`.
 ## Install
 
 > [!IMPORTANT]
-> You need a Dōdd core in `>=0.60.0 <0.62.0` (`host.core` in [`dodd.pack.yaml`](dodd.pack.yaml)),
-> Node and Git, and a workspace that is its own Git checkout on `main`.
+> You need Node.js, Git, a core compatible with `host.core` in
+> [`dodd.pack.yaml`](dodd.pack.yaml), and a workspace with its own Git checkout on `main`.
 
-Pick it when `setup` offers the catalog packs (`--packs workspace-automation`), or add it later.
-With the dashboard stopped:
+Choose Workspace Automation during setup (or pass `--packs workspace-automation`). To add it later in a versions-layout
+install, stop the dashboard and run:
 
 ```bash
 dodd packs install workspace-automation         # shows what it would install; changes nothing
@@ -83,8 +77,7 @@ in System › Jobs, with the workspace on `main`.
 <br>
 
 Clone this repository beside the workspace
-(`git clone https://github.com/Dodd-Zone/dodd-pack-workspace-automation.git`) and check out the
-release tag `v0.3.1`, next to a compatible Dōdd core. Add this pack's `modules` directory to
+(`git clone https://github.com/Dodd-Zone/dodd-pack-workspace-automation.git`) and check out a [release tag](https://github.com/Dodd-Zone/dodd-pack-workspace-automation/tags) compatible with your core. Add this pack's `modules` directory to
 `moduleRoots` in the workspace configuration, and restart the dashboard. Then switch the job on in
 System › Jobs, with the workspace on `main`.
 

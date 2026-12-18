@@ -2,6 +2,15 @@
 
 Workspace Automation pack (`Dodd-Zone/dodd-pack-workspace-automation`).
 
+## 0.3.2 (2026-12-18)
+
+- **Changed:** The pack now supports core 0.62.x and 0.63.x. The supported range is `>=0.60.0 <0.64.0`. The contract test checks both new minor versions and verifies that core 0.64.0 holds the pack.
+
+### Upgrade notes
+
+- **Before:** If the workspace has a `dodd.packs.lock.json`, back it up and refresh the Workspace Automation entry with version 0.3.2 and its installed artifact identity.
+- **Verify:** System > Jobs lists `content-commit` with its previous setting. The job remains off by default.
+
 ## 0.3.1 (2026-12-16)
 
 - **Changed:** Supports core 0.61: `host.core` is now `>=0.60.0 <0.62.0` (was `>=0.60.0 <0.61.0`), so the pack stays active on core 0.60.x and 0.61.x. No change to the job: the core's `ops/scripts/commit-content.mjs` it runs did not change between core 0.60.0 and 0.61. The contract self-test now expects core 0.60.0, 0.60.99, 0.61.0 and 0.61.99 to activate the pack and core 0.53.0, 0.59.99 and 0.62.0 to hold it.

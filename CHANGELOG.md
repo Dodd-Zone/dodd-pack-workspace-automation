@@ -1,6 +1,16 @@
 # Changelog
 
+## Unreleased
+
+## 0.3.3 (2026-12-19)
+
 Workspace Automation pack (`Dodd-Zone/dodd-pack-workspace-automation`).
+
+- **Changed:** Support Dodd 0.64.x — host.core is >=0.60.0 <0.65.0. The minimum core version is unchanged.
+
+### Upgrade notes
+
+None.
 
 ## 0.3.2 (2026-12-18)
 

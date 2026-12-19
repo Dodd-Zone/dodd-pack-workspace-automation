@@ -1,12 +1,12 @@
 schema: dodd.pack/1
 id: workspace-automation
-version: 0.3.2
+version: 0.3.3
 label: Workspace Automation
 description: Optional scheduled maintenance for a Dodd workspace. One job, content-commit, commits the workspace's content and profiles trees into its own Git repository every 30 minutes (off by default, local only unless you opt in to publishing).
 packApi: 1
 # Tested on core 0.60.0, a core 0.61 development build and 0.63.0. The job runs the core's ops/scripts/commit-content.mjs.
 host:
-  core: ">=0.60.0 <0.64.0"
+  core: ">=0.60.0 <0.65.0"
 requires:
   capabilities: []
 contributions:

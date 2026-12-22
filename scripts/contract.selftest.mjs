@@ -67,7 +67,9 @@ try {
     ["0.63.99", true],
     ["0.64.0", true],
     ["0.64.99", true],
-    ["0.65.0", false],
+    ["0.65.0", true],
+    ["0.65.99", true],
+    ["0.66.0", false],
   ]) {
     const candidate = packGate(version).decisions?.[0]?.folder;
     const compatible = candidate?.state === "active" && !candidate.held;
@@ -106,7 +108,11 @@ try {
     git("config", "user.name", "Selftest");
     git("config", "commit.gpgsign", "false");
     fs.mkdirSync(path.join(wsRepo, "content"), { recursive: true });
-    fs.writeFileSync(path.join(wsRepo, "content", "note.md"), "# Note\n\nA note the job should commit.\n");
+    const note = path.join(wsRepo, "content", "note.md");
+    fs.writeFileSync(note, "# Note\n\nA note the job should commit.\n");
+    // Since core 0.64.1 the job leaves a file changed in the last 10 minutes for its next run.
+    const hourAgo = new Date(Date.now() - 60 * 60 * 1000);
+    fs.utimesSync(note, hourAgo, hourAgo);
     const env = { ...process.env, DODD_CORE_ROOT: CORE, DODD_WORKSPACE_ROOT: wsRepo, DODD_MODULE_CONFIG: "{}", DODD_NO_BROWSER: "1" };
     delete env.DODD_HOME;
     const run = spawnSync(process.execPath, [path.join(moduleRoot, "workspace-automation", "jobs", "content-commit", "run.mjs")], { cwd: wsRepo, env, encoding: "utf8", windowsHide: true });

@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.3.4 (2026-12-22)
+
+- **Changed:** Support Dodd 0.65.x — host.core is >=0.60.0 <0.66.0. The minimum core version is unchanged.
+- **Changed:** The README has a new banner with the green and platinum logo, and a version of it for phones.
+- **Fixed:** The pack's contract test works with Dodd 0.64.1 and newer, which commit a file only after it has been unchanged for 10 minutes.
+- **Security:** A manual CI run tests only a released core: core-ref must be a vX.Y.Z tag.
+- **Security:** Pin CI actions to reviewed commits so moving a version tag cannot change what runs.
+
+### Upgrade notes
+
+None.
+
 ## 0.3.3 (2026-12-19)
 
 Workspace Automation pack (`Dodd-Zone/dodd-pack-workspace-automation`).

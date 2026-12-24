@@ -1,10 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/banner-phone-dark.svg">
-  <source media="(max-width: 640px)" srcset="docs/assets/banner-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
-  <img src="docs/assets/banner-light.svg" width="100%" alt="Dōdd Workspace Automation pack. Keep a Git history of workspace content and profiles.">
+  <source media="(max-width: 640px)" srcset="docs/assets/banner-phone-dark.svg">
+  <img src="docs/assets/banner-dark.svg" width="100%" alt="Dōdd Workspace Automation pack. Keep a Git history of workspace content and profiles.">
 </picture>
 
 <p>
@@ -90,10 +88,7 @@ explicitly for manual runs: `node modules/workspace-automation/jobs/content-comm
 
 ## How it plugs in
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pack-dark.png">
-  <img src="docs/assets/pack-light.png" width="100%" alt="Workspace Automation pack: dodd packs install workspace-automation --yes, the core's gate, then its one contribution: the content-commit job (off by default) → the workspace's Git history, local commits, pushed only if you opt in.">
-</picture>
+<img src="docs/assets/pack-dark.png" width="100%" alt="Workspace Automation pack: dodd packs install workspace-automation --yes, the core's gate, then its one contribution: the content-commit job (off by default) → the workspace's Git history, local commits, pushed only if you opt in.">
 
 ## What `content-commit` does
 

@@ -138,9 +138,9 @@ modules:
 
 ## Compatibility and support
 
-- **Core:** `dodd.pack.yaml` declares `host.core: ">=0.60.0 <0.64.0"`. The pack has been tested on
-  core 0.60.0, a 0.61 development build and 0.63.0. The contract self-test checks that the gate
-  activates the pack inside that range and holds it outside, and that the job commits in a disposable workspace.
+- **Core:** `dodd.pack.yaml` names the supported core versions (`host.core`). The self-tests run against
+  the oldest of them and the newest release: the gate activates the pack inside that range and holds it
+  outside, and the job commits in a disposable workspace.
   The job runs the core's `ops/scripts/commit-content.mjs` by path (listed under `x-core-internals`
   in the manifest).
 - **Platforms:** plain Node and Git, no native code. Windows and Linux (CI, Node 24 and 26); macOS is

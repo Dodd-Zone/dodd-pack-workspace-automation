@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="docs/assets/banner-phone-dark.svg">
-  <img src="docs/assets/banner-dark.svg" width="100%" alt="Dōdd Workspace Automation pack. Keep a Git history of workspace content and profiles.">
+  <img src="docs/assets/banner-dark.svg" width="100%" alt="Dodd Workspace Automation pack. Keep a Git history of workspace content and profiles.">
 </picture>
 
 <p>
@@ -15,10 +15,10 @@
 
 </div>
 
-An optional pack for [Dōdd](https://github.com/Dodd-Zone/dodd): scheduled maintenance for a
+An optional pack for [Dodd](https://github.com/Dodd-Zone/dodd): scheduled maintenance for a
 workspace. It has one job, `content-commit`, which commits the workspace's `content/` and
 `profiles/` trees into the workspace's own Git repository, so session logs, notes and tasks that
-Dōdd or an agent wrote get a history without anyone running `git commit`.
+Dodd or an agent wrote get a history without anyone running `git commit`.
 
 **Contents:** [What you get](#what-you-get) · [Install](#install) · [How it plugs in](#how-it-plugs-in) ·
 [What content-commit does](#what-content-commit-does) · [The push risk](#the-push-risk) ·
@@ -36,7 +36,7 @@ Dōdd or an agent wrote get a history without anyone running `git commit`.
 <td width="50%" valign="top">
 <img src="docs/assets/icons/clock.svg" width="40" alt=""><br>
 <b>Every 30 minutes</b><br>
-<sub>At :20 and :50, from the Dōdd scheduler. Off until you switch it on in System › Jobs.</sub>
+<sub>At :20 and :50, from the Dodd scheduler. Off until you switch it on in System › Jobs.</sub>
 </td>
 </tr>
 <tr>
@@ -147,7 +147,7 @@ modules:
   in the manifest).
 - **Platforms:** plain Node and Git, no native code. Windows and Linux (CI, Node 24 and 26); macOS is
   unverified.
-- **Harnesses:** the job does not depend on Claude Code, Codex or Antigravity; it runs from the Dōdd
+- **Harnesses:** the job does not depend on Claude Code, Codex or Antigravity; it runs from the Dodd
   scheduler.
 
 <details>
@@ -179,5 +179,5 @@ MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Dodd contributors.
 
 <div align="center">
 <br>
-<sub><a href="https://dodd.zone">dodd.zone</a> · A pack for the <a href="https://github.com/Dodd-Zone/dodd">Dōdd core</a> · MIT licensed</sub>
+<sub><a href="https://dodd.zone">dodd.zone</a> · A pack for the <a href="https://github.com/Dodd-Zone/dodd">Dodd core</a> · MIT licensed</sub>
 </div>

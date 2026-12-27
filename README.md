@@ -31,7 +31,7 @@ Dōdd or an agent wrote get a history without anyone running `git commit`.
 <td width="50%" valign="top">
 <img src="docs/assets/icons/commit.svg" width="40" alt=""><br>
 <b>A history for your workspace</b><br>
-<sub>Every changed, deleted or untracked file under <code>content/</code> and <code>profiles/</code>, committed with a <code>Committed-by: commit-content</code> trailer.</sub>
+<sub>Changed, deleted and new files under <code>content/</code> and <code>profiles/</code>, committed with a <code>Committed-by: commit-content</code> trailer.</sub>
 </td>
 <td width="50%" valign="top">
 <img src="docs/assets/icons/clock.svg" width="40" alt=""><br>
@@ -67,8 +67,8 @@ dodd packs install workspace-automation         # shows what it would install; c
 dodd packs install workspace-automation --yes   # installs its newest release that fits the core
 ```
 
-Add the line it prints to `moduleRoots` in the workspace's `dodd.config.yaml`
-(`- ../packages/dodd-pack-workspace-automation/modules`) and run `dodd start`. Then switch the job on
+The command adds the pack to `moduleRoots` in the workspace's `dodd.config.yaml` (on Dodd before
+0.66.1, add the line it prints yourself). Run `dodd start`. Then switch the job on
 in System › Jobs, with the workspace on `main`.
 
 <details>
@@ -96,7 +96,9 @@ Every 30 minutes (at :20 and :50) the job runs the installed core's
 `ops/scripts/commit-content.mjs --machine`. That script commits the workspace's `content/` and
 `profiles/` trees into the workspace's own Git repository.
 
-- **What it selects:** every changed, deleted or untracked file under `content/` and `profiles/`.
+- **What it selects:** changed, deleted and untracked files under `content/` and `profiles/`.
+  Since Dodd 0.64.1 a file changed in the last 10 minutes waits for a later run. New files in
+  `_parts/` or `_tools/`, or named `*.tmp`, are never taken.
   Git ignore rules apply to untracked files. A tracked file stays eligible even if an ignore rule
   now matches it.
 - **What it checks first:** the workspace must be the top of a Git checkout on `main`. Runs are

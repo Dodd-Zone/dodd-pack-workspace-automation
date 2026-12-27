@@ -97,8 +97,8 @@ Every 30 minutes (at :20 and :50) the job runs the installed core's
 `profiles/` trees into the workspace's own Git repository.
 
 - **What it selects:** changed, deleted and untracked files under `content/` and `profiles/`.
-  Since Dodd 0.64.1 a file changed in the last 10 minutes waits for a later run. New files in
-  `_parts/` or `_tools/`, or named `*.tmp`, are never taken.
+  Since Dodd 0.64.1 a file changed in the last 10 minutes waits for a later run, and new files under
+  `content/` that are in a `_parts/` or `_tools/` folder, or named `*.tmp`, are left out.
   Git ignore rules apply to untracked files. A tracked file stays eligible even if an ignore rule
   now matches it.
 - **What it checks first:** the workspace must be the top of a Git checkout on `main`. Runs are

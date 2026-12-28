@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="docs/assets/banner-phone-dark.svg">
-  <img src="docs/assets/banner-dark.svg" width="100%" alt="Dōdd Workspace Automation pack. Keep a Git history of workspace content and profiles.">
+  <img src="docs/assets/banner-dark.svg" width="100%" alt="Dodd Workspace Automation pack. Keep a Git history of workspace content and profiles.">
 </picture>
 
 <p>
@@ -15,10 +15,10 @@
 
 </div>
 
-An optional pack for [Dōdd](https://github.com/Dodd-Zone/dodd): scheduled maintenance for a
+An optional pack for [Dodd](https://github.com/Dodd-Zone/dodd): scheduled maintenance for a
 workspace. It has one job, `content-commit`, which commits the workspace's `content/` and
 `profiles/` trees into the workspace's own Git repository, so session logs, notes and tasks that
-Dōdd or an agent wrote get a history without anyone running `git commit`.
+Dodd or an agent wrote get a history without anyone running `git commit`.
 
 **Contents:** [What you get](#what-you-get) · [Install](#install) · [How it plugs in](#how-it-plugs-in) ·
 [What content-commit does](#what-content-commit-does) · [The push risk](#the-push-risk) ·
@@ -31,12 +31,12 @@ Dōdd or an agent wrote get a history without anyone running `git commit`.
 <td width="50%" valign="top">
 <img src="docs/assets/icons/commit.svg" width="40" alt=""><br>
 <b>A history for your workspace</b><br>
-<sub>Every changed, deleted or untracked file under <code>content/</code> and <code>profiles/</code>, committed with a <code>Committed-by: commit-content</code> trailer.</sub>
+<sub>Changed, deleted and new files under <code>content/</code> and <code>profiles/</code>, committed with a <code>Committed-by: commit-content</code> trailer.</sub>
 </td>
 <td width="50%" valign="top">
 <img src="docs/assets/icons/clock.svg" width="40" alt=""><br>
 <b>Every 30 minutes</b><br>
-<sub>At :20 and :50, from the Dōdd scheduler. Off until you switch it on in System › Jobs.</sub>
+<sub>At :20 and :50, from the Dodd scheduler. Off until you switch it on in System › Jobs.</sub>
 </td>
 </tr>
 <tr>
@@ -67,8 +67,8 @@ dodd packs install workspace-automation         # shows what it would install; c
 dodd packs install workspace-automation --yes   # installs its newest release that fits the core
 ```
 
-Add the line it prints to `moduleRoots` in the workspace's `dodd.config.yaml`
-(`- ../packages/dodd-pack-workspace-automation/modules`) and run `dodd start`. Then switch the job on
+The command adds the pack to `moduleRoots` in the workspace's `dodd.config.yaml` (on Dodd before
+0.66.1, add the line it prints yourself). Run `dodd start`. Then switch the job on
 in System › Jobs, with the workspace on `main`.
 
 <details>
@@ -96,7 +96,9 @@ Every 30 minutes (at :20 and :50) the job runs the installed core's
 `ops/scripts/commit-content.mjs --machine`. That script commits the workspace's `content/` and
 `profiles/` trees into the workspace's own Git repository.
 
-- **What it selects:** every changed, deleted or untracked file under `content/` and `profiles/`.
+- **What it selects:** changed, deleted and untracked files under `content/` and `profiles/`.
+  Since Dodd 0.64.1 a file changed in the last 10 minutes waits for a later run, and new files under
+  `content/` that are in a `_parts/` or `_tools/` folder, or named `*.tmp`, are left out.
   Git ignore rules apply to untracked files. A tracked file stays eligible even if an ignore rule
   now matches it.
 - **What it checks first:** the workspace must be the top of a Git checkout on `main`. Runs are
@@ -145,7 +147,7 @@ modules:
   in the manifest).
 - **Platforms:** plain Node and Git, no native code. Windows and Linux (CI, Node 24 and 26); macOS is
   unverified.
-- **Harnesses:** the job does not depend on Claude Code, Codex or Antigravity; it runs from the Dōdd
+- **Harnesses:** the job does not depend on Claude Code, Codex or Antigravity; it runs from the Dodd
   scheduler.
 
 <details>
@@ -177,5 +179,5 @@ MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Dodd contributors.
 
 <div align="center">
 <br>
-<sub><a href="https://dodd.zone">dodd.zone</a> · A pack for the <a href="https://github.com/Dodd-Zone/dodd">Dōdd core</a> · MIT licensed</sub>
+<sub><a href="https://dodd.zone">dodd.zone</a> · A pack for the <a href="https://github.com/Dodd-Zone/dodd">Dodd core</a> · MIT licensed</sub>
 </div>

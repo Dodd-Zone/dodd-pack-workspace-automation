@@ -146,7 +146,7 @@ try {
     const settings = YAML.parse(fs.readFileSync(path.join(moduleDir, "dodd.module.yaml"), "utf8")).config;
     env.DODD_MODULE_CONFIG = JSON.stringify(Object.fromEntries(Object.entries(settings).map(([name, { default: value }]) => [name, value])));
     check("the job is off until the user turns it on", job.enabled === false, job.enabled);
-    check("the job starts in its own folder with this Node.js", job.exec.base === "job" && job.exec.command === "node", JSON.stringify(job.exec));
+    check("the job starts in its own folder with this Node.js", job.runner === "node" && job.exec.base === "job" && job.exec.command === "node", JSON.stringify([job.runner, job.exec]));
     const ran = spawnSync(process.execPath, job.exec.args, { cwd: jobDir, env, encoding: "utf8", windowsHide: true });
     check("content-commit exits 0 against this core", ran.status === 0, `${ran.status} ${ran.stderr}${ran.stdout}`);
     check("one commit holds the note and nothing else", git("rev-list", "--count", `${before}..HEAD`) === "1" && git("diff", "--name-only", before, "HEAD") === "content/note.md", git("log", "--stat", "--format=%an|%s"));

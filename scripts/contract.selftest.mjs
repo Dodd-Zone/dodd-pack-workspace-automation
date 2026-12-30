@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // The pack's manifest against the core's pack host: it parses as dodd.pack/1, the core's
 // gate reports the pack active on the supported cores and holds it outside the range, every
-// module part the host runs is declared, and the content-commit job really commits in a
-// disposable workspace. DODD_CORE_ROOT names a core checkout within host.core.
+// module part the host runs is declared, and the content-commit job, started as its config.yaml says, really
+// commits in a disposable workspace. DODD_CORE_ROOT names a core checkout within host.core.
 //
 //   DODD_CORE_ROOT=<core> node scripts/contract.selftest.mjs
 
@@ -100,31 +100,62 @@ try {
     check(`module ${name}: no undeclared parts`, mapping.problems.length === 0, mapping.problems.map((p) => p.message).join(" | "));
   }
 
-  // The job itself, against this core: a changed file under content/ is committed locally, and
-  // nothing is published. The workspace is disposable and git runs without the user's config.
-  const wsRepo = fs.mkdtempSync(path.join(os.tmpdir(), "wa-pack-run-"));
+  // The job as its config.yaml starts it, with the settings a user gets, against this core: only the note under
+  // content/ is committed. Two files that Git ignores and a file outside content/ that somebody else
+  // staged stay as they are, and nothing reaches origin. All folders are disposable, and Git runs without the
+  // user's config.
+  const run = fs.mkdtempSync(path.join(os.tmpdir(), "wa-pack-run-"));
   try {
-    const git = (...args) => spawnSync("git", args, { cwd: wsRepo, encoding: "utf8", windowsHide: true });
+    const wsRepo = path.join(run, "workspace");
+    const origin = path.join(run, "origin.git");
+    const env = { ...process.env, GIT_CONFIG_GLOBAL: path.join(run, "no-config"), GIT_CONFIG_NOSYSTEM: "1", DODD_CORE_ROOT: CORE, DODD_WORKSPACE_ROOT: wsRepo, DODD_NO_BROWSER: "1" };
+    delete env.DODD_HOME;
+    const git = (...args) => {
+      const r = spawnSync("git", args, { cwd: wsRepo, env, encoding: "utf8", windowsHide: true });
+      if (r.status !== 0) throw new Error(`git ${args.join(" ")}: ${r.stderr}`);
+      return r.stdout.trim();
+    };
+    const put = (file, text) => {
+      const target = path.join(wsRepo, file);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, text);
+      // Since core 0.64.1 the job leaves a file changed in the last 10 minutes for its next run.
+      const hourAgo = new Date(Date.now() - 60 * 60 * 1000);
+      fs.utimesSync(target, hourAgo, hourAgo);
+    };
+    fs.mkdirSync(wsRepo);
     git("init", "-q", "-b", "main");
+    git("init", "-q", "--bare", "-b", "main", origin);
     git("config", "user.email", "selftest" + "@" + "example.invalid");
     git("config", "user.name", "Selftest");
-    git("config", "commit.gpgsign", "false");
-    fs.mkdirSync(path.join(wsRepo, "content"), { recursive: true });
-    const note = path.join(wsRepo, "content", "note.md");
-    fs.writeFileSync(note, "# Note\n\nA note the job should commit.\n");
-    // Since core 0.64.1 the job leaves a file changed in the last 10 minutes for its next run.
-    const hourAgo = new Date(Date.now() - 60 * 60 * 1000);
-    fs.utimesSync(note, hourAgo, hourAgo);
-    const env = { ...process.env, DODD_CORE_ROOT: CORE, DODD_WORKSPACE_ROOT: wsRepo, DODD_MODULE_CONFIG: "{}", DODD_NO_BROWSER: "1" };
-    delete env.DODD_HOME;
-    const run = spawnSync(process.execPath, [path.join(moduleRoot, "workspace-automation", "jobs", "content-commit", "run.mjs")], { cwd: wsRepo, env, encoding: "utf8", windowsHide: true });
-    check("content-commit exits 0 against this core", run.status === 0, `${run.status} ${run.stderr}${run.stdout}`);
-    const log = git("log", "--format=%an|%s%n%b").stdout;
-    check("it committed the new file", git("ls-files", "content/note.md").stdout.trim() === "content/note.md", log);
-    check("the commit carries the Committed-by trailer", /Committed-by: commit-content/.test(log), log);
-    check("the workspace tree is clean afterwards", git("status", "--porcelain", "--", "content").stdout.trim() === "", git("status", "--porcelain").stdout);
+    git("remote", "add", "origin", origin);
+    put(".gitignore", ".env\n*.tmp\n.dodd/\n");
+    git("add", ".gitignore");
+    git("commit", "-q", "-m", "Start");
+    git("push", "-q", "-u", "origin", "main");
+    const before = git("rev-parse", "HEAD");
+    put("content/note.md", "# Note\n\nA note the job should commit.\n");
+    put("content/.env", "NAME=value\n");
+    put("content/draft.tmp", "ignored\n");
+    put("staged-by-somebody.txt", "not for this commit\n");
+    git("add", "staged-by-somebody.txt");
+
+    const moduleDir = path.join(moduleRoot, "workspace-automation");
+    const jobDir = path.join(moduleDir, "jobs", "content-commit");
+    const job = YAML.parse(fs.readFileSync(path.join(jobDir, "config.yaml"), "utf8"));
+    const settings = YAML.parse(fs.readFileSync(path.join(moduleDir, "dodd.module.yaml"), "utf8")).config;
+    env.DODD_MODULE_CONFIG = JSON.stringify(Object.fromEntries(Object.entries(settings).map(([name, { default: value }]) => [name, value])));
+    check("the job is off until the user turns it on", job.enabled === false, job.enabled);
+    check("the job starts in its own folder with this Node.js", job.runner === "node" && job.exec.base === "job" && job.exec.command === "node", JSON.stringify([job.runner, job.exec]));
+    const ran = spawnSync(process.execPath, job.exec.args, { cwd: jobDir, env, encoding: "utf8", windowsHide: true });
+    check("content-commit exits 0 against this core", ran.status === 0, `${ran.status} ${ran.stderr}${ran.stdout}`);
+    check("one commit holds the note and nothing else", git("rev-list", "--count", `${before}..HEAD`) === "1" && git("diff", "--name-only", before, "HEAD") === "content/note.md", git("log", "--stat", "--format=%an|%s"));
+    check("the commit carries the Committed-by trailer", /Committed-by: commit-content/.test(git("log", "-1", "--format=%b")), git("log", "-1", "--format=%B"));
+    check("a file that somebody else staged stays staged", git("diff", "--cached", "--name-only") === "staged-by-somebody.txt", git("status", "--porcelain"));
+    check("nothing is left to commit under content/", git("status", "--porcelain", "--", "content") === "", git("status", "--porcelain"));
+    check("nothing reached origin", git("ls-remote", "origin").split(/\s+/)[0] === before && git("ls-remote", "origin", "refs/heads/*").split("\n").length === 1, git("ls-remote", "origin"));
   } finally {
-    fs.rmSync(wsRepo, { recursive: true, force: true });
+    fs.rmSync(run, { recursive: true, force: true, maxRetries: 5 });
   }
 } finally {
   fs.rmSync(ws, { recursive: true, force: true });

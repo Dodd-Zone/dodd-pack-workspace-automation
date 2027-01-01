@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.3.6 (2027-01-04)
+
+- **Changed:** Works with Dodd core 0.67.
+- **Fixed:** The README says which files content-commit leaves out.
+
+### Upgrade notes
+
+None.
+
 ## 0.3.5 (2026-12-24)
 
 - **Changed:** Support Dodd 0.66.x — host.core is >=0.60.0 <0.67.0. The minimum core version is unchanged.
